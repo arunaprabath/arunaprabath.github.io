@@ -4,53 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aruna Prabath</title>
-<meta name="claude:search" content="Personal portfolio website for Aruna Prabath, a software engineer in Auckland. It shows an introduction, technical skills, work history, education and contact details on a single page.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
-<style>
-body{margin:0}
-/* layout: single column; skills as a request path, history as a release log */
-:root{--bg:#f4f7f9;--card:#fff;--fg:#12212e;--mute:#526575;--line:#d3dde5;--accent:#0b6e8f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1620;--card:#14212e;--fg:#e6eef4;--mute:#9bb0c0;--line:#26394a;--accent:#53c1e0;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1620;--card:#14212e;--fg:#e6eef4;--mute:#9bb0c0;--line:#26394a;--accent:#53c1e0;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding-block:56px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.2;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.4rem,9vw,4rem);letter-spacing:-.02em}
-h2{font-size:1.5rem;margin:56px 0 18px}
-h3{font-size:1.05rem}
-p{margin:12px 0;max-width:62ch}
-.mono{font:13px "JetBrains Mono",ui-monospace,monospace;color:var(--accent)}
-.lead{font-size:1.15rem;color:var(--mute)}
-.stack{display:grid;gap:10px}
-.row{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
-.log{border-left:2px solid var(--line);display:grid;gap:28px;padding-left:22px}
-.log article{position:relative}
-.log article::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-.log p{margin:2px 0;color:var(--mute)}
-a{color:var(--accent);overflow-wrap:anywhere}
-@media(max-width:520px){.row{grid-template-columns:1fr;gap:4px}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
+<nav><a href="index.html" aria-current="page">Home</a><a href="work.html">Work</a><a href="experience.html">Experience</a><a href="contact.html">Contact</a></nav>
 <header>
+<img class="photo" src="photo.jpg" alt="Aruna Prabath" width="128" height="128">
 <div class="mono">Auckland, New Zealand</div>
 <h1>Aruna Prabath</h1>
 <p class="lead">Software engineer with 6+ years of experience, looking for software engineering and DevOps/cloud roles.</p>
-<p><a href="#contact">Get in touch</a></p>
+<p><a href="contact.html">Get in touch</a></p>
 </header>
-
 <h2>About me</h2>
 <p>I build and support enterprise applications with .NET, C#, SQL Server, Azure DevOps and AWS. I have worked across application support and development, from banking systems in Sri Lanka to venue management software. I studied ethical hacking and network security.</p>
-
-<h2>Selected work</h2>
-<div class="stack">
-<div class="row"><h3>Venue management</h3><div>Developed and enhanced features for a system used by Australian city councils, Christchurch City Council, Sepang F1 Circuit and the Paris 2024 Olympics.</div></div>
-<div class="row"><h3>Bank inventory system</h3><div>Designed and developed it in a team of four for Amana Bank, using ASP.NET, C#, JavaScript and Oracle.</div></div>
-<div class="row"><h3>Cheque clearing</h3><div>Deployed and maintained systems for Sri Lankan banks including BOC, DFCC, Amana and Pan Asia, and trained their staff.</div></div>
-</div>
-
 <h2>Skills</h2>
 <div class="stack">
 <div class="row"><h3>Cloud and DevOps</h3><div>AWS, Azure DevOps, CI/CD pipelines, Agile</div></div>
@@ -58,24 +26,6 @@ a{color:var(--accent);overflow-wrap:anywhere}
 <div class="row"><h3>Frameworks and servers</h3><div>.NET Core, .NET Framework, ASP.NET, REST APIs, IIS</div></div>
 <div class="row"><h3>Databases and reporting</h3><div>SQL Server, MySQL, PostgreSQL, Oracle, SSRS</div></div>
 </div>
-
-<h2>Experience</h2>
-<div class="log">
-<article><div class="mono">Mar 2025 – present</div><h3>Customer Sales Representative</h3><p>Mode Rentals, Auckland</p></article>
-<article><div class="mono">Apr 2023 – Oct 2024</div><h3>Associate Software Engineer</h3><p>Programus Ltd, Colombo</p><p>Venue management system development, implementation and support.</p></article>
-<article><div class="mono">Jan 2021 – Apr 2023</div><h3>Software Engineer</h3><p>MCS Computer Systems, Colombo</p><p>End-to-end development of banking applications.</p></article>
-<article><div class="mono">Oct 2018 – Dec 2020</div><h3>Application Support Engineer</h3><p>MCS Computer Systems, Sri Lanka</p><p>Deployment and support of cheque clearing systems.</p></article>
-</div>
-
-<h2>Education</h2>
-<p><strong>BSc (Hons) Ethical Hacking and Network Security</strong><br>Coventry University, 2019–2024</p>
-<p><strong>Higher National Diploma in Software Engineering</strong><br>National Institute of Business Management, 2017–2018</p>
-<p><strong>Diploma in Software Engineering</strong><br>National Institute of Business Management, 2016–2017</p>
-
-<h2 id="contact">Contact</h2>
-<p>Email: <a href="mailto:arunaprabhath@icloud.com">arunaprabhath@icloud.com</a><br>
-LinkedIn: <a href="https://www.linkedin.com/in/aruna-prabath-91761a101">linkedin.com/in/aruna-prabath-91761a101</a><br>
-GitHub: <a href="https://github.com/arunaprabath">github.com/arunaprabath</a></p>
 </main>
 </body>
 </html>
