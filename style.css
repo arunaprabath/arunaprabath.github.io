@@ -58,3 +58,5 @@ main>section.wait{opacity:0;transform:translateY(28px)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.cv{display:inline-block;margin:4px 0 4px 8px;padding:7px 20px;border:1px solid var(--line);border-radius:99px;text-decoration:none}
 section a.cv{margin-left:0}
+.tl{margin-left:auto;color:var(--mute);white-space:nowrap;cursor:pointer}
+.tl+#theme{margin-left:-8px}
