@@ -67,3 +67,4 @@ footer button{border:0;padding:0;background:none;color:inherit;font:inherit;text
 #cmd{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;font-size:16px}
 #term button{border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:none;color:inherit;font:inherit;cursor:pointer}
 ol.steps{margin:0;padding-left:1.2em;display:grid;gap:12px}
+.badge{display:block;width:100%;max-width:360px;height:auto;border-radius:12px;margin-bottom:12px}
