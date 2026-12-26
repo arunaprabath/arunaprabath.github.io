@@ -1,0 +1,43 @@
+name: Check and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local links
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          bad = []
+          for page in pathlib.Path('.').glob('*.html'):
+              for link in re.findall(r'(?:href|src)="([^"]+)"', page.read_text()):
+                  if re.match(r'(?:[a-z]+:|#|//)', link):
+                      continue
+                  if not (page.parent / link.split('#')[0]).exists():
+                      bad.append(f'{page}: missing {link}')
+          print('\n'.join(bad) or 'All local links found.')
+          sys.exit(1 if bad else 0)
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v5
