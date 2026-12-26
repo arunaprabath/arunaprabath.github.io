@@ -56,3 +56,14 @@ section a.cv{margin-left:0}
 #theme{margin-left:auto;flex:none;width:32px;height:32px;padding:6px;border:0;background:none;color:var(--fg);cursor:pointer}
 #theme span{display:block;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z'/%3E%3C/svg%3E") center/contain no-repeat}
 #theme[aria-checked="true"] span{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5'/%3E%3C/svg%3E")}
+
+/* footer and terminal */
+footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:.875rem;color:var(--mute)}
+footer button{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#term{box-sizing:border-box;width:min(560px,calc(100% - 32px));padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+#term::backdrop{background:rgb(0 0 0/.45)}
+#out{height:240px;overflow:auto;overflow-wrap:anywhere}
+#term form{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+#cmd{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;font-size:16px}
+#term button{border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:none;color:inherit;font:inherit;cursor:pointer}
+ol.steps{margin:0;padding-left:1.2em;display:grid;gap:12px}

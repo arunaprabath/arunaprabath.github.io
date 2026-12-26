@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How this site is built</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Home</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="contact.html">Contact</a><button id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span></span></button></nav>
+<h1>How it's built</h1>
+<section>
+<h2>From change to live</h2>
+<div>
+<ol class="steps">
+<li>I commit a change to the <code>main</code> branch on GitHub.</li>
+<li>GitHub Actions checks that every local link, image and file the pages point to exists.</li>
+<li>If the check passes, the same workflow deploys the site to GitHub Pages. If it fails, the live site stays as it was.</li>
+</ol>
+<p><a href="https://github.com/arunaprabath/arunaprabath.github.io/actions">See the workflow runs</a></p>
+</div>
+</section>
+<section>
+<h2>What it's made of</h2>
+<div>
+<p>Plain HTML, CSS and JavaScript, with no framework or build step. I built it with help from Claude, an AI assistant.</p>
+</div>
+</section>
+</main>
+</body>
+</html>
