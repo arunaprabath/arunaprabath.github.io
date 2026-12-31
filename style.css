@@ -68,3 +68,13 @@ footer button{border:0;padding:0;background:none;color:inherit;font:inherit;text
 #term button{border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:none;color:inherit;font:inherit;cursor:pointer}
 ol.steps,ul.steps{margin:0;padding-left:1.2em;display:grid;gap:12px}
 .badge{display:block;width:100%;max-width:360px;height:auto;border-radius:12px;margin-bottom:12px}
+
+/* live deployment status */
+#status[hidden],#status .row[hidden]{display:none}
+#status dl{display:grid;gap:8px;margin:0}
+#status .row{display:grid;grid-template-columns:8.5rem 1fr;gap:12px}
+#status dt{color:var(--mute)}
+#status dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.dot{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#2da44e}
+#status[data-state="running"] .dot{background:#d4a017}
+#status[data-state="failed"] .dot{background:#d1383d}
