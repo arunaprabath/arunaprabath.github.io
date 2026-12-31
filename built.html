@@ -14,27 +14,55 @@
 <main>
 <nav><a href="index.html">Home</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="contact.html">Contact</a><button id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span></span></button></nav>
 <h1>How it's built</h1>
+<p class="lead" style="margin-left:0">A plain static site with an automated pipeline to two hosts, GitHub Pages and AWS.</p>
 <section>
-<h2>From change to live</h2>
+<h2>The site</h2>
+<div>
+<p>Plain HTML, CSS and JavaScript, with no framework or build step. It has light and dark themes, separate phone and desktop layouts, and a small terminal. I built it with help from Claude, an AI assistant.</p>
+</div>
+</section>
+<section>
+<h2>The pipeline</h2>
 <div>
 <ol class="steps">
 <li>I commit a change to the <code>main</code> branch on GitHub.</li>
-<li>GitHub Actions checks that every local link, image and file the pages point to exists.</li>
-<li>If the check passes, the same workflow deploys the site to GitHub Pages. If it fails, the live site stays as it was.</li>
+<li><strong>Check:</strong> GitHub Actions makes sure every local link, image and file the pages point to exists. If the check fails, nothing is deployed.</li>
+<li><strong>GitHub Pages:</strong> the site is deployed to <code>arunaprabath.github.io</code>.</li>
+<li><strong>AWS:</strong> only after that succeeds, a second job copies the files to Amazon S3, removing any that are no longer in the repository.</li>
+<li>The job then clears the CloudFront cache, so visitors get the new version.</li>
 </ol>
 <p><a href="https://github.com/arunaprabath/arunaprabath.github.io/actions">See the workflow runs</a></p>
 </div>
 </section>
 <section>
-<h2>This domain</h2>
+<h2>Hosting on AWS</h2>
 <div>
-<p>A copy of the site at arunaprabath.dev is served from a private Amazon S3 bucket through CloudFront, with an HTTPS certificate from AWS Certificate Manager. Cloudflare handles the DNS. I upload changes to this copy by hand.</p>
+<ul class="steps">
+<li><strong>S3</strong> in Sydney stores the files. Public access is blocked.</li>
+<li><strong>CloudFront</strong> serves the site over HTTPS and is how visitors reach the bucket.</li>
+<li><strong>Certificate Manager</strong> provides the certificate, issued in N. Virginia because CloudFront requires that region.</li>
+<li><strong>Cloudflare</strong> is where I registered <code>arunaprabath.dev</code> and manage its DNS records.</li>
+</ul>
 </div>
 </section>
 <section>
-<h2>What it's made of</h2>
+<h2>Security and cost</h2>
 <div>
-<p>Plain HTML, CSS and JavaScript, with no framework or build step. I built it with help from Claude, an AI assistant.</p>
+<ul class="steps">
+<li>GitHub signs in to AWS with <strong>OpenID Connect</strong>. The login is short-lived, so no AWS access keys are stored in GitHub.</li>
+<li>The deploy role can be used only by the <code>main</code> branch of this repository. It can list, upload and delete files in one bucket and clear one CloudFront cache.</li>
+<li>I do the AWS work as a separate IAM admin user instead of the root account.</li>
+<li>A monthly budget sends me an email alert if spending rises.</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>What I learned</h2>
+<div>
+<ul class="steps">
+<li>A Free plan AWS account could not register my domain, so I bought it from Cloudflare and kept the hosting on AWS.</li>
+<li>Updating files in S3 is not enough on its own. CloudFront keeps serving its cached copy until the cache is cleared or expires.</li>
+</ul>
 </div>
 </section>
 </main>
