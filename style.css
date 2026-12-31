@@ -69,12 +69,22 @@ footer button{border:0;padding:0;background:none;color:inherit;font:inherit;text
 ol.steps,ul.steps{margin:0;padding-left:1.2em;display:grid;gap:12px}
 .badge{display:block;width:100%;max-width:360px;height:auto;border-radius:12px;margin-bottom:12px}
 
-/* live deployment status */
+/* live deployment status: small card in the header that shows one row at a time */
+#status{box-sizing:border-box;width:min(260px,100%);margin:24px auto 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:.875rem;line-height:1.45}
 #status[hidden],#status .row[hidden]{display:none}
-#status dl{display:grid;gap:8px;margin:0}
-#status .row{display:grid;grid-template-columns:8.5rem 1fr;gap:12px}
-#status dt{color:var(--mute)}
-#status dd{margin:0;min-width:0;overflow-wrap:anywhere}
+#status .top{display:flex;align-items:center;font-size:.8rem;color:var(--mute)}
+#status button{width:24px;height:24px;margin:0 -6px 0 auto;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}
+#status button::before{content:"";display:block;width:8px;height:10px;margin:auto;background:linear-gradient(90deg,currentColor 3px,transparent 3px 5px,currentColor 5px)}
+#status button.paused::before{background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#status dl{display:grid;margin:6px 0 0}
+#status .row{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#status .row.on{opacity:1;visibility:visible}
+#status dt{color:var(--mute);font-size:.8rem}
+#status dd{margin:0;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media (min-width:900px){
+header{position:relative}
+#status{position:absolute;top:24px;right:0;margin:0}
+}
 .dot{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#2da44e}
 #status[data-state="running"] .dot{background:#d4a017}
 #status[data-state="failed"] .dot{background:#d1383d}
