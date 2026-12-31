@@ -22,6 +22,15 @@
 <p class="lead">Software engineer with 6+ years of experience, looking for software engineering and DevOps/cloud roles.</p>
 <p><a href="contact.html">Get in touch</a> <a class="cv" href="Aruna-Prabath-CV.pdf" download>Download CV</a></p>
 </div>
+<aside id="status" aria-label="Live deployment status" hidden>
+<div class="top"><span class="dot" aria-hidden="true"></span>Live deployment<button type="button" aria-label="Pause rotation"></button></div>
+<dl>
+<div class="row"><dt>Last deployed</dt><dd data-status="deployed"></dd></div>
+<div class="row"><dt>Commit</dt><dd><a data-status="commit"></a></dd></div>
+<div class="row"><dt>Pipeline</dt><dd><a data-status="pipeline"></a></dd></div>
+<div class="row" hidden><dt>Served by</dt><dd data-status="edge"></dd></div>
+</dl>
+</aside>
 </header>
 <section>
 <h2>About me</h2>
@@ -46,18 +55,6 @@
 <a href="https://academy.claude.com/verify/56499fb1c06edee05d6bd159ef3b7ef7" target="_blank" rel="noopener"><img class="badge" src="claude-code-101.jpg" alt="Claude Code 101 course completion badge, issued to Aruna" width="720" height="491"></a>
 <h3>Claude Code 101</h3>
 <p class="mono">Claude Academy · Completed December 2026 · <a href="https://academy.claude.com/verify/56499fb1c06edee05d6bd159ef3b7ef7" target="_blank" rel="noopener">Verify badge</a></p>
-</div>
-</section>
-<section id="status" hidden>
-<h2>Deployment status</h2>
-<div>
-<dl>
-<div class="row"><dt>Last deployed</dt><dd><span class="dot" aria-hidden="true"></span><span data-status="deployed"></span></dd></div>
-<div class="row"><dt>Commit</dt><dd><a data-status="commit"></a></dd></div>
-<div class="row"><dt>Pipeline</dt><dd><a data-status="pipeline"></a></dd></div>
-<div class="row" hidden><dt>Served by</dt><dd data-status="edge"></dd></div>
-</dl>
-<p class="mono">Live from GitHub Actions.</p>
 </div>
 </section>
 </main>

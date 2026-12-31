@@ -1,5 +1,5 @@
 // Live deployment panel. Everything shown comes from the GitHub Actions API and this page's own
-// response headers. The panel stays hidden if the pipeline data cannot be loaded.
+// response headers. The card shows one row at a time and stays hidden if the pipeline data cannot be loaded.
 document.addEventListener('DOMContentLoaded', function () {
   var panel = document.getElementById('status');
   if (!panel || !window.fetch) return;
@@ -39,6 +39,33 @@ document.addEventListener('DOMContentLoaded', function () {
     return /^Merge pull request/.test(lines[0]) && lines[1] || lines[0];
   }
 
+  // Show the next row every few seconds. Hovering, keyboard focus or the button pauses it.
+  // It starts paused for people who prefer reduced motion.
+  function rotate() {
+    var button = panel.querySelector('button');
+    var paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function label() {
+      button.classList.toggle('paused', paused);
+      button.setAttribute('aria-label', paused ? 'Play rotation' : 'Pause rotation');
+    }
+    function next() {
+      var rows = Array.from(panel.querySelectorAll('.row:not([hidden])'));
+      var at = rows.findIndex(function (row) { return row.classList.contains('on'); });
+      if (at >= 0) rows[at].classList.remove('on');
+      rows[(at + 1) % rows.length].classList.add('on');
+    }
+    button.addEventListener('click', function () {
+      paused = !paused;
+      label();
+      if (!paused) next();
+    });
+    label();
+    next();
+    setInterval(function () {
+      if (!paused && !panel.matches(':hover') && !panel.querySelector(':focus-visible')) next();
+    }, 4000);
+  }
+
   fetch(api).then(function (r) {
     if (!r.ok) throw new Error('GitHub API: ' + r.status);
     return r.json();
@@ -53,6 +80,7 @@ document.addEventListener('DOMContentLoaded', function () {
     put('commit', message(live), 'https://github.com/arunaprabath/arunaprabath.github.io/commit/' + live.head_sha);
     put('pipeline', text, latest.html_url);
     panel.hidden = false;
+    rotate();
   }).catch(function () {});
 
   // Ask for this page again to see which host and edge location answered.
