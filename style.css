@@ -78,3 +78,12 @@ ol.steps,ul.steps{margin:0;padding-left:1.2em;display:grid;gap:12px}
 .dot{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#2da44e}
 #status[data-state="running"] .dot{background:#d4a017}
 #status[data-state="failed"] .dot{background:#d1383d}
+
+/* laptop and desktop: use the full window width. Phones and tablets keep the layout above. */
+@media (min-width:900px){
+main{max-width:none;padding-left:max(clamp(40px,5vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(40px,5vw,96px),env(safe-area-inset-right,0px))}
+section{grid-template-columns:minmax(220px,1fr) 3fr;gap:32px 48px}
+section>div{min-width:0}
+.stack,.log{grid-template-columns:repeat(auto-fit,minmax(max(340px,40%),1fr));gap:32px 48px}
+section p,section li{max-width:80ch}
+}
