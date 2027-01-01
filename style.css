@@ -69,6 +69,10 @@ footer button{border:0;padding:0;background:none;color:inherit;font:inherit;text
 ol.steps,ul.steps{margin:0;padding-left:1.2em;display:grid;gap:12px}
 .badge{display:block;width:100%;max-width:360px;height:auto;border-radius:12px;margin-bottom:12px}
 
+/* arrow on links that open in a new tab. \FE0E stops phones showing it as an emoji. Image links have no arrow. */
+a[target="_blank"]:not(:has(img))::after{content:"\00a0\2197\FE0E";font-size:.85em}
+@supports (content:"x"/"y"){a[target="_blank"]:not(:has(img))::after{content:"\00a0\2197\FE0E"/" (opens in a new tab)"}}
+
 /* live deployment status: small card in the header that shows one row at a time */
 #status{box-sizing:border-box;width:min(260px,100%);margin:24px auto 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:.875rem;line-height:1.45}
 #status[hidden],#status .row[hidden]{display:none}

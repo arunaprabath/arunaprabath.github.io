@@ -36,7 +36,9 @@ document.addEventListener('DOMContentLoaded', function () {
   // For a merged pull request, show its title instead of "Merge pull request #2 from ...".
   function message(run) {
     var lines = run.head_commit.message.split('\n').filter(Boolean);
-    return /^Merge pull request/.test(lines[0]) && lines[1] || lines[0];
+    var text = /^Merge pull request/.test(lines[0]) && lines[1] || lines[0];
+    // Keep it to two lines so the link arrow still fits in the card.
+    return text.length > 48 ? text.slice(0, 48).replace(/\s+\S*$/, '') + '…' : text;
   }
 
   // Show the next row every few seconds. Hovering, keyboard focus or the button pauses it.
