@@ -18,17 +18,29 @@
 <section>
 <h2>The site</h2>
 <div>
-<p>Plain HTML, CSS and JavaScript, with no framework or build step. It has light and dark themes, separate phone and desktop layouts, and a small terminal. I built it with help from Claude, an AI assistant.</p>
+<p>Plain HTML, CSS and JavaScript, with no framework or build step. It has light and dark themes, separate phone and desktop layouts, and a small terminal.</p>
+</div>
+</section>
+<section>
+<h2>My part</h2>
+<div>
+<ul class="steps">
+<li>Set up the AWS hosting: the S3 bucket, CloudFront distribution and HTTPS certificate.</li>
+<li>Set up the IAM admin user, the GitHub OpenID Connect provider and the deploy role.</li>
+<li>Registered the domain and configured its DNS records.</li>
+<li>Added the workflow and repository variables on GitHub and got the deployment working.</li>
+</ul>
+<p>I followed guidance from Claude, an AI assistant, which also wrote the site code, the workflow (including the link check) and the IAM policies.</p>
 </div>
 </section>
 <section>
 <h2>The pipeline</h2>
 <div>
 <ol class="steps">
-<li>I commit a change to the <code>main</code> branch on GitHub.</li>
+<li>A change reaches the <code>main</code> branch on GitHub, which starts the workflow. I can also start it by hand.</li>
 <li><strong>Check:</strong> GitHub Actions makes sure every local link, image and file the pages point to exists. If the check fails, nothing is deployed.</li>
 <li><strong>GitHub Pages:</strong> the site is deployed to <code>arunaprabath.github.io</code>.</li>
-<li><strong>AWS:</strong> only after that succeeds, a second job copies the files to Amazon S3, removing any that are no longer in the repository.</li>
+<li><strong>AWS:</strong> only after that succeeds, a second job syncs the files to Amazon S3, removing any that are no longer in the repository.</li>
 <li>The job then clears the CloudFront cache, so visitors get the new version.</li>
 </ol>
 <p><a href="https://github.com/arunaprabath/arunaprabath.github.io/actions" target="_blank" rel="noopener">See the workflow runs</a></p>
@@ -51,8 +63,20 @@
 <ul class="steps">
 <li>GitHub signs in to AWS with <strong>OpenID Connect</strong>. The login is short-lived, so no AWS access keys are stored in GitHub.</li>
 <li>The deploy role can be used only by the <code>main</code> branch of this repository. It can list, upload and delete files in one bucket and clear one CloudFront cache.</li>
-<li>I do the AWS work as a separate IAM admin user instead of the root account.</li>
+<li>I do the AWS setup as a separate IAM admin user instead of the root account. That user has full administrator access, which is more than day-to-day work needs.</li>
 <li>A monthly budget sends me an email alert if spending rises.</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>Limitations and next steps</h2>
+<div>
+<ul class="steps">
+<li>The link check is the only automated test. It checks local files, not external links, HTML validity or page behaviour.</li>
+<li>The link check runs only after a merge. It should also run on pull requests.</li>
+<li>Every push to <code>main</code> deploys, with no manual approval.</li>
+<li>There is no automatic rollback. To undo a release, I revert the commit and push.</li>
+<li>Day-to-day AWS access should move to a less privileged identity.</li>
 </ul>
 </div>
 </section>
